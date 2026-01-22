@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Form Autofill</h2>
+    
+    <div class="tabs">
+      <button class="tab active" data-tab="save">Save Details</button>
+      <button class="tab" data-tab="profiles">Profiles</button>
+      <button class="tab" data-tab="settings">Settings</button>
+    </div>
+    
+    <!-- Save Details Tab -->
+    <div id="save-tab" class="tab-content active">
+      <form id="details-form">
+        <div class="form-group">
+          <label for="profileName">Profile Name:</label>
+          <input type="text" id="profileName" placeholder="e.g., Personal, Work">
+        </div>
+        
+        <div class="form-section">
+          <h3>Personal Information</h3>
+          <div class="form-group">
+            <label for="fullName">Full Name:</label>
+            <input type="text" id="fullName">
+          </div>
+          <div class="form-group">
+            <label for="firstName">First Name:</label>
+            <input type="text" id="firstName">
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name:</label>
+            <input type="text" id="lastName">
+          </div>
+          <div class="form-group">
+            <label for="dob">Date of Birth:</label>
+            <input type="date" id="dob">
+          </div>
+          <div class="form-group">
+            <label for="fatherName">Father's Name:</label>
+            <input type="text" id="fatherName">
+          </div>
+          <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email">
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone:</label>
+            <input type="tel" id="phone">
+          </div>
+        </div>
+        
+        <div class="form-section">
+          <h3>Address</h3>
+          <div class="form-group">
+            <label for="address">Street Address:</label>
+            <input type="text" id="address">
+          </div>
+          <div class="form-group">
+            <label for="city">City:</label>
+            <input type="text" id="city">
+          </div>
+          <div class="form-group">
+            <label for="state">State/Province:</label>
+            <input type="text" id="state">
+          </div>
+          <div class="form-group">
+            <label for="zip">ZIP/Postal Code:</label>
+            <input type="text" id="zip">
+          </div>
+          <div class="form-group">
+            <label for="country">Country:</label>
+            <input type="text" id="country">
+          </div>
+        </div>
+        
+        <div class="form-section">
+          <h3>Payment Details</h3>
+          <div class="form-group">
+            <label for="cardName">Name on Card:</label>
+            <input type="text" id="cardName">
+          </div>
+          <div class="form-group">
+            <label for="cardNumber">Card Number:</label>
+            <input type="text" id="cardNumber">
+          </div>
+          <div class="form-group">
+            <label for="cardExpiry">Expiry Date:</label>
+            <input type="text" id="cardExpiry" placeholder="MM/YY">
+          </div>
+          <div class="form-group">
+            <label for="cardCvv">CVV:</label>
+            <input type="text" id="cardCvv">
+          </div>
+        </div>
+        
+        <div class="button-group">
+          <button type="submit" class="btn btn-primary">Save Profile</button>
+          <button type="button" id="clear-btn" class="btn btn-secondary">Clear All</button>
+        </div>
+      </form>
+    </div>
+    
+    <!-- Profiles Tab -->
+    <div id="profiles-tab" class="tab-content">
+      <div id="profiles-list">
+        <!-- Profiles will be loaded here -->
+      </div>
+      <div class="button-group">
+        <button id="autofill-current" class="btn btn-primary">Auto-fill Current Page</button>
+        <button id="export-btn" class="btn btn-secondary">Export Profiles</button>
+      </div>
+    </div>
+    
+    <!-- Settings Tab -->
+    <div id="settings-tab" class="tab-content">
+      <div class="form-group">
+        <label>
+          <input type="checkbox" id="auto-detect"> Auto-detect form fields
+        </label>
+      </div>
+      <div class="form-group">
+        <label>
+          <input type="checkbox" id="ask-confirm"> Ask for confirmation before auto-fill
+        </label>
+      </div>
+      <div class="form-group">
+        <label for="fill-delay">Auto-fill delay (ms):</label>
+        <input type="number" id="fill-delay" value="100">
+      </div>
+      <div class="button-group">
+        <button id="import-btn" class="btn btn-secondary">Import Profiles</button>
+        <button id="reset-btn" class="btn btn-danger">Reset All Data</button>
+      </div>
+    </div>
+    
+    <div id="status-message"></div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
